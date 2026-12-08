@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI counterText;
     public GameObject winPanel;
     public TextMeshProUGUI winTimeText;
+    public GameObject startPanel;
 
     private int collectedMice = 0;
     private float elapsedTime = 0f;
@@ -37,7 +38,10 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
+        isGameActive = false;
+
+        if (startPanel != null) startPanel.SetActive(true);
         if (winPanel != null) winPanel.SetActive(false);
 
         SpawnObjects(obstaclePrefabs, obstaclesCount);
@@ -123,6 +127,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void StartGame()
+    {
+        if (startPanel != null) startPanel.SetActive(false);
+        isGameActive = true;
+        Time.timeScale = 1f;
+    }
     public void RestartGame()
     {
         Time.timeScale = 1f;
